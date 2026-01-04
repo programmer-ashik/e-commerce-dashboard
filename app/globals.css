@@ -1,17 +1,33 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
+::-webkit-scrollbar {
+  display: none;
+}
+::-webkit-scrollbar-thumb {
+  display: none;
+}
+::-webkit-scrollbar-track {
+  display: none;
+}
+/* ✅ Light mode */
 :root {
-  --background: #ffffff;
+  --background: #f3f5f8;
   --foreground: #171717;
+  --primery: #181f1e;
+  --secoundary: #6b7280;
+  --sidebar: #d9dce1;
+  --hover: #e2e6ed;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ✅ Dark mode */
+.dark {
+  --background: #071739;
+  --sidebar: #112143;
+  --foreground: #e5e5e5;
+  --primery: #fbfbfb;
+  --secoundary: #cdc1ff;
+  --hover: #03346e;
 }
 
 body {
@@ -24,4 +40,42 @@ body {
   .text-balance {
     text-wrap: balance;
   }
+}
+@layer components {
+  .btn-primary {
+    @apply mt-6
+      bg-primery dark:bg-[#1D267D]
+      text-white
+      px-6 py-2
+      rounded-lg
+      hover:opacity-80
+      transition
+      shadow-[0_4px_5px_rgba(0,0,0,0.4)];
+  }
+  .btn-secondary {
+    @apply mt-6
+    border border-gray-600 dark:border-gray-300
+      text-primery dark:text-primery
+      px-6 py-2
+      rounded-lg
+      hover:opacity-80
+      transition
+      shadow-[0_4px_5px_rgba(0,0,0,0.4)];
+  }
+
+  .input {
+    @apply w-full px-3 py-2 border border-gray-400 dark:border-gray-600 rounded-lg bg-transparent outline-none
+      focus:ring-2 focus:ring-primery;
+  }
+
+  .badge {
+    @apply px-3 py-1 rounded-full bg-primery text-primery font-medium;
+  }
+  .box-shadow {
+    @apply shadow-[0_4px_6px_rgba(0,0,0,0.1)] dark:shadow-[0_4px_6px_rgba(0,0,0,0.4)] rounded-lg;
+  }
+}
+
+.ReactCollapse--collapse {
+  transition: height 500ms;
 }
